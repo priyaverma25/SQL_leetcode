@@ -145,9 +145,47 @@
 -- WHERE LENGTH(content) > 15;
 
 -- Replace Employee ID With The Unique Identifier
-SELECT 
-    eu.unique_id,
-    e.name
-FROM Employees e
-LEFT JOIN EmployeeUNI eu
-ON e.id = eu.id;
+-- SELECT 
+    -- eu.unique_id,
+    -- e.name
+-- FROM Employees e
+-- LEFT JOIN EmployeeUNI eu
+-- ON e.id = eu.id;
+
+-- Human Traffic of Stadium
+-- SELECT *
+-- FROM Stadium
+-- WHERE people >= 100
+-- AND (
+--     id - 1 IN (
+--         SELECT id FROM Stadium WHERE people >= 100
+--     )
+--     AND id - 2 IN (
+--         SELECT id FROM Stadium WHERE people >= 100
+--     )
+--     OR
+--     id + 1 IN (
+--         SELECT id FROM Stadium WHERE people >= 100
+--     )
+--     AND id + 2 IN (
+--         SELECT id FROM Stadium WHERE people >= 100
+--     )
+--     OR
+--     id - 1 IN (
+--         SELECT id FROM Stadium WHERE people >= 100
+--     )
+--     AND id + 1 IN (
+--         SELECT id FROM Stadium WHERE people >= 100
+--     )
+-- )
+-- ORDER BY visit_date;
+
+-- Customer Who Visited but Did Not Make Any Transactions
+SELECT
+    v.customer_id,
+    COUNT(v.visit_id) AS count_no_trans
+FROM Visits v
+LEFT JOIN Transactions t
+ON v.visit_id = t.visit_id
+WHERE t.transaction_id IS NULL
+GROUP BY v.customer_id;
